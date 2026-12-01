@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汤圆笔记 隐私政策</title>
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --text:#191714; --text-2:#4a453d;
+    --text-3:#8a8479; --line:#e8e3d9; --accent:#c8102e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121211; --card:#1b1a18; --text:#eeeae2; --text-2:#c2bcb1;
+           --text-3:#8b857a; --line:#2c2a26; --accent:#e0513f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",
+      "Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+  header{margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  h1{font-size:26px;font-weight:700;margin:0 0 10px;letter-spacing:-.3px}
+  .meta{font-size:13px;color:var(--text-3)}
+  .meta span+span::before{content:"·";margin:0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 28px 10px}
+  section{margin-bottom:30px}
+  h2{font-size:17px;font-weight:600;margin:0 0 12px;color:var(--text)}
+  p{margin:0 0 12px;color:var(--text-2)}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin-bottom:8px;color:var(--text-2)}
+  footer{margin-top:28px;font-size:13px;color:var(--text-3);text-align:center}
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  strong{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>汤圆笔记 隐私政策</h1>
+    <div class="meta"><span>更新日期：2026-12-01</span><span>版本：2026-12-01-1</span></div>
+  </header>
+
+  <div class="card">
+    <section>
+      <h2>一、我们是谁</h2>
+      <p>汤圆笔记是一个自托管笔记服务的客户端。开发者不运营任何后端服务，也不会把你的服务器地址、账号、密码或笔记内容上传到开发者或第三方的服务器。应用只与你主动填写的笔记服务器通信。</p>
+      <p>本应用不是任何商业笔记产品的官方客户端，与相关厂商没有隶属、授权或合作关系。</p>
+    </section>
+
+    <section>
+      <h2>二、我们收集什么</h2>
+      <ul>
+        <li>你主动填写的信息：服务器地址、账号、密码。密码只用于向该服务器换取访问令牌；勾选「记住密码」时，密码保存在系统密钥库，用于令牌过期后自动重新登录，未勾选时只在本次登录使用，不写入普通文件或日志。</li>
+        <li>保存在本机的信息：访问令牌（系统密钥库 Asset Store 加密存储）、服务器地址与账号（用于下次预填）、笔记正文缓存、草稿、阅读位置、标签与收藏快照、主题与字号等偏好设置。</li>
+        <li>不会收集：通讯录、短信、通话记录、相册、位置、设备标识符、剪贴板内容、应用列表。</li>
+        <li>不接入任何广告、统计埋点或第三方崩溃上报 SDK。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>三、数据存放在哪里</h2>
+      <p>偏好设置与档案快照保存在应用沙箱的 Preferences 中；访问令牌保存在系统密钥库；笔记正文缓存在应用沙箱目录。</p>
+      <p>保存期限：本机数据一直保留到你主动退出登录或卸载应用。退出登录会清除令牌、正文缓存与草稿；卸载会删除应用沙箱内的全部数据。服务器上的笔记由你自己的服务器管理员控制，删除方式以该服务器的管理后台为准。</p>
+      <p>本应用不设开发者侧的账号体系，因此不存在「开发者保留你的数据」的情形。</p>
+    </section>
+
+    <section>
+      <h2>四、数据如何传输</h2>
+      <p>应用只访问你填写的服务器地址。请求通过请求头携带令牌，不会把令牌拼进 URL。</p>
+      <p>为兼容局域网自建服务器，应用允许明文 HTTP 连接；如果你通过公网访问，请务必使用 HTTPS。明文连接下，密码、令牌与笔记内容可能被同一网络内的其他人截获——鸿蒙的网络放行配置是编译期静态资源，无法在运行期只放行你填的那台服务器，所以应用保持全局放行，而不是假装它是安全的。</p>
+      <p>应用不会把任何请求转发给其它域名。</p>
+    </section>
+
+    <section>
+      <h2>五、权限说明</h2>
+      <ul>
+        <li>网络（INTERNET）：连接你的笔记服务器，读取、保存与搜索笔记。</li>
+      </ul>
+      <p>插入图片、上传附件时，应用调用系统文件选择器（DocumentViewPicker）。文件由你当场点选，系统只把被选中的文件临时授权给本次操作，因此应用<strong>不申请</strong>相册、相机或文件目录权限，也读不到你没有选中的文件。</p>
+      <p>本应用不申请相机、麦克风、位置、通讯录、相册、后台任务或传感器权限。拒绝网络权限后应用无法使用。</p>
+    </section>
+
+    <section>
+      <h2>六、共享与第三方</h2>
+      <p>应用不会出售、出租或向第三方共享你的个人信息。</p>
+      <p>应用不接入第三方 SDK，不会主动向任何外部网站发送数据，也不会跳转浏览器打开外部页面。</p>
+      <p>通过应用市场（如 AppGallery）安装与更新时，分发平台可能按其隐私政策处理安装与统计信息，这部分不由本应用控制。</p>
+    </section>
+
+    <section>
+      <h2>七、你的控制权</h2>
+      <ul>
+        <li>在「设置 → 清空缓存」中可删除本机缓存的笔记正文。</li>
+        <li>在「设置 → 退出登录」中退出，会清除本机令牌、缓存与草稿。</li>
+        <li>卸载应用会删除应用沙箱内的全部数据。</li>
+        <li>删除服务器上的笔记、标签或回收站内容，需要登录你的笔记服务器操作。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>八、儿童、变更与联系</h2>
+      <p>本应用不面向 14 岁以下儿童单独收集个人信息，也不会主动索取与笔记无关的权限。</p>
+      <p>政策更新时会修改本页并更新顶部日期；涉及收集范围等实质变化时，应用会在下次启动时重新请求同意。</p>
+      <p>如有疑问，可通过应用市场的应用详情页留言反馈。</p>
+    </section>
+  </div>
+
+  <footer>
+    <a href="./terms.html">查看《用户协议》</a>
+  </footer>
+</div>
+</body>
+</html>
